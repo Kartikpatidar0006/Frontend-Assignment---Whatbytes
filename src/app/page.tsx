@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import FilterSidebar from "@/components/FilterSidebar";
-import { brands, MAX_PRICE, MIN_PRICE } from "@/data/products";
+import ProductGrid from "@/components/ProductGrid";
+import { brands, MAX_PRICE, MIN_PRICE, products } from "@/data/products";
 import type { Category } from "@/types/product";
 
 type CategoryFilter = "All" | Category;
@@ -49,9 +50,7 @@ export default function Home() {
             selectedBrands={selectedBrands}
           />
         </aside>
-        <div className="flex min-h-80 items-center justify-center rounded-2xl bg-white p-6 text-center text-gray-500 shadow-sm">
-          Products will appear here
-        </div>
+        <ProductGrid products={products} onAddToCart={() => undefined} />
       </div>
     </div>
   );
