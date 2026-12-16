@@ -1,17 +1,26 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ShoppingCart, User } from "lucide-react";
 import HeaderSearch from "@/components/HeaderSearch";
+import { useCart } from "@/context/CartContext";
 
-interface HeaderProps {
-  cartCount?: number;
-}
+const subscribeToClientReady = () => () => {};
+const getClientReadySnapshot = () => true;
+const getServerReadySnapshot = () => false;
 
-export default function Header({ cartCount = 0 }: HeaderProps) {
+export default function Header() {
   const searchParams = useSearchParams();
   const query = searchParams.get("q")?.trim() ?? "";
+  const { isHydrated, totalItems } = useCart();
+  const isClientReady = useSyncExternalStore(
+    subscribeToClientReady,
+    getClientReadySnapshot,
+    getServerReadySnapshot,
+  );
+  const visibleTotalItems = isClientReady && isHydrated ? totalItems : 0;
 
   return (
     <header className="bg-primary text-white">
@@ -32,14 +41,21 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
 
           <div className="col-start-2 row-start-1 flex shrink-0 items-center gap-3">
             <Link
+              aria-label={`Cart, ${visibleTotalItems} ${
+                visibleTotalItems === 1 ? "item" : "items"
+              }`}
               className="relative flex items-center gap-2 rounded-lg bg-primary-dark px-5 py-3 text-white"
               href="/cart"
             >
               <ShoppingCart aria-hidden="true" className="size-5" />
               <span>Cart</span>
-              {cartCount > 0 && (
-                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-semibold text-white">
-                  {cartCount}
+              {visibleTotalItems > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="cart-badge absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-semibold text-white"
+                  key={visibleTotalItems}
+                >
+                  {visibleTotalItems > 9 ? "9+" : visibleTotalItems}
                 </span>
               )}
             </Link>

@@ -6,6 +6,7 @@ import { SlidersHorizontal } from "lucide-react";
 import FilterSidebar from "@/components/FilterSidebar";
 import ProductGrid from "@/components/ProductGrid";
 import { brands, MAX_PRICE, MIN_PRICE, products } from "@/data/products";
+import { useCart } from "@/context/CartContext";
 import {
   buildQueryString,
   filterProducts,
@@ -70,6 +71,7 @@ function FilterSidebarController({
 }
 
 export default function ProductListing() {
+  const { addItem } = useCart();
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
@@ -166,7 +168,7 @@ export default function ProductListing() {
           />
         </aside>
         <ProductGrid
-          onAddToCart={() => undefined}
+          onAddToCart={(product) => addItem(product.id, 1)}
           onClearFilters={hasActiveFilters ? clearFilters : undefined}
           products={filteredProducts}
         />
