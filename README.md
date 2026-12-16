@@ -4,7 +4,7 @@ A responsive storefront prototype for browsing products, managing URL-based filt
 
 ## Live Demo
 
-https://<your-app>.vercel.app
+https://whatbytes-one-phi.vercel.app/
 
 ## Screenshots
 
