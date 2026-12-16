@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Star } from "lucide-react";
+import StarRating from "@/components/StarRating";
 import type { Product } from "@/types/product";
 
 interface ProductCardProps {
@@ -39,44 +39,8 @@ export default function ProductCard({
       </Link>
       <p className="mt-1 text-lg font-bold text-[#0F172A]">${product.price}</p>
 
-      <div
-        aria-label={`${product.rating} out of 5 stars`}
-        className="mt-2 flex items-center gap-1.5"
-      >
-        <div className="flex items-center gap-0.5">
-          {Array.from({ length: 5 }, (_, index) => {
-            const starRating = product.rating - index;
-            const isFull = starRating >= 1;
-            const isHalf = !isFull && starRating >= 0.5;
-
-            return (
-              <span
-                aria-hidden="true"
-                className="relative inline-flex size-3.5"
-                key={index}
-              >
-                <Star
-                  className="absolute inset-0 size-3.5 text-gray-300"
-                  fill="currentColor"
-                  strokeWidth={1.5}
-                />
-                {(isFull || isHalf) && (
-                  <span
-                    className={`absolute inset-y-0 left-0 overflow-hidden ${
-                      isHalf ? "w-1/2" : "w-full"
-                    }`}
-                  >
-                    <Star
-                      className="size-3.5 text-[#2F5D9E]"
-                      fill="currentColor"
-                      strokeWidth={1.5}
-                    />
-                  </span>
-                )}
-              </span>
-            );
-          })}
-        </div>
+      <div className="mt-2 flex items-center gap-1.5">
+        <StarRating rating={product.rating} size="sm" />
         <span aria-hidden="true" className="text-sm text-gray-500">
           {product.rating.toFixed(1)}
         </span>

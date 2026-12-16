@@ -16,5 +16,6 @@ export interface Product {
   brand: string;
   rating: number;
   image: string;
+  images?: string[];
   reviews?: Review[];
 }
