@@ -41,6 +41,7 @@ interface CartContextValue extends CartState {
   removeItem: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
+  showToast: (message: string) => void;
   totalItems: number;
   subtotal: number;
 }
@@ -163,22 +164,27 @@ export function CartProvider({ children }: { children: ReactNode }) {
   );
   const toastSequence = useRef(0);
 
+  const showToast = useCallback((message: string) => {
+    toastSequence.current += 1;
+    setToast({ id: toastSequence.current, message });
+  }, []);
+
   const addItem = useCallback((productId: string, quantity = 1) => {
     const product = productById.get(productId);
     if (!product) {
       throw new Error(`Cannot add unknown product "${productId}" to the cart.`);
     }
     dispatch({ type: "ADD", productId, quantity });
-    toastSequence.current += 1;
-    setToast({
-      id: toastSequence.current,
-      message: `${product.title} added to cart`,
-    });
-  }, []);
+    showToast(`${product.title} added to cart`);
+  }, [showToast]);
 
   const removeItem = useCallback((productId: string) => {
     dispatch({ type: "REMOVE", productId });
-  }, []);
+    const product = productById.get(productId);
+    if (product) {
+      showToast(`${product.title} removed from cart`);
+    }
+  }, [showToast]);
 
   const updateQuantity = useCallback((productId: string, quantity: number) => {
     dispatch({ type: "UPDATE_QTY", productId, quantity });
@@ -242,10 +248,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
       removeItem,
       updateQuantity,
       clearCart,
+      showToast,
       totalItems,
       subtotal,
     };
-  }, [state, addItem, removeItem, updateQuantity, clearCart]);
+  }, [state, addItem, removeItem, updateQuantity, clearCart, showToast]);
 
   return (
     <CartContext.Provider value={value}>

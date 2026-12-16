@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -31,7 +32,27 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProductPage({ params }: ProductPageProps) {
+function ProductPageFallback() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mb-6 h-6 w-40 animate-pulse rounded bg-gray-200" />
+      <div className="grid gap-8 rounded-2xl bg-white p-6 shadow-sm md:grid-cols-2 md:p-8">
+        <div className="aspect-square animate-pulse rounded-xl bg-gray-200" />
+        <div className="min-h-80 animate-pulse rounded-xl bg-gray-100" />
+      </div>
+    </div>
+  );
+}
+
+export default function ProductPage({ params }: ProductPageProps) {
+  return (
+    <Suspense fallback={<ProductPageFallback />}>
+      <ProductPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductPageContent({ params }: ProductPageProps) {
   const { id } = await params;
   const product = getProductById(id);
   if (!product) {
