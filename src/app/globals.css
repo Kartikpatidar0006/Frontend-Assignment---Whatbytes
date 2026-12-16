@@ -19,6 +19,16 @@ body {
   color: var(--foreground);
 }
 
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #0B57A4;
+  outline-offset: 2px;
+}
+
+header :where(a, button, input, select, textarea):focus-visible,
+footer :where(a, button, input, select, textarea):focus-visible {
+  outline-color: #fff;
+}
+
 .range-slider {
   position: absolute;
   inset: 0;
@@ -28,6 +38,10 @@ body {
   appearance: none;
   background: transparent;
   pointer-events: none;
+}
+
+.range-slider:focus-visible {
+  outline-color: #fff;
 }
 
 .range-slider::-webkit-slider-runnable-track {
