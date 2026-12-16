@@ -1,46 +1,36 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { Search, ShoppingCart, User } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { ShoppingCart, User } from "lucide-react";
+import HeaderSearch from "@/components/HeaderSearch";
 
 interface HeaderProps {
   cartCount?: number;
 }
 
 export default function Header({ cartCount = 0 }: HeaderProps) {
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const renderSearch = () => (
-    <div className="relative w-full">
-      <Search
-        aria-hidden="true"
-        className="absolute left-3 top-1/2 size-5 -translate-y-1/2 text-white/80"
-      />
-      <input
-        aria-label="Search for products"
-        className="w-full rounded-lg border border-white/40 bg-transparent py-3 pl-11 pr-4 text-white placeholder:text-white/80 focus:border-white focus:outline-none"
-        onChange={(event) => setSearchQuery(event.target.value)}
-        placeholder="Search for products..."
-        type="search"
-        value={searchQuery}
-      />
-    </div>
-  );
+  const searchParams = useSearchParams();
+  const query = searchParams.get("q")?.trim() ?? "";
 
   return (
     <header className="bg-primary text-white">
       <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4">
-          <Link className="shrink-0 text-3xl font-bold text-white" href="/">
+        <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-4 md:flex md:justify-between">
+          <Link
+            className="col-start-1 row-start-1 shrink-0 text-3xl font-bold text-white"
+            href="/"
+          >
             Logo
           </Link>
 
-          <div className="hidden flex-1 justify-center px-4 md:flex">
-            <div className="w-full max-w-2xl">{renderSearch()}</div>
+          <div className="col-span-2 row-start-2 w-full md:flex md:flex-1 md:justify-center md:px-4">
+            <div className="w-full max-w-2xl">
+              <HeaderSearch initialQuery={query} key={query} />
+            </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="col-start-2 row-start-1 flex shrink-0 items-center gap-3">
             <Link
               className="relative flex items-center gap-2 rounded-lg bg-primary-dark px-5 py-3 text-white"
               href="/cart"
@@ -62,8 +52,6 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
             </div>
           </div>
         </div>
-
-        <div className="mt-4 md:hidden">{renderSearch()}</div>
       </div>
     </header>
   );

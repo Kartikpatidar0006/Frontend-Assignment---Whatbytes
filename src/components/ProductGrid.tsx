@@ -5,11 +5,13 @@ import type { Product } from "@/types/product";
 interface ProductGridProps {
   products: Product[];
   onAddToCart?: (product: Product) => void;
+  onClearFilters?: () => void;
 }
 
 export default function ProductGrid({
   products,
   onAddToCart,
+  onClearFilters,
 }: ProductGridProps) {
   if (products.length === 0) {
     return (
@@ -21,6 +23,15 @@ export default function ProductGrid({
         <p className="mt-1 text-sm text-gray-500">
           Try adjusting your filters or search.
         </p>
+        {onClearFilters && (
+          <button
+            className="mt-4 text-sm font-medium text-primary hover:underline"
+            onClick={onClearFilters}
+            type="button"
+          >
+            Clear filters
+          </button>
+        )}
       </div>
     );
   }

@@ -21,7 +21,7 @@ export default function Footer() {
               <li>
                 <Link
                   className={linkClassName}
-                  href="/?category=Electronics"
+                  href="/?category=electronics"
                 >
                   Electronics
                 </Link>
