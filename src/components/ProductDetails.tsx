@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Minus, Plus, ShoppingCart } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
+import QuantitySelector from "@/components/QuantitySelector";
 import StarRating from "@/components/StarRating";
 import { MAX_QTY, useCart } from "@/context/CartContext";
 import type { Product } from "@/types/product";
@@ -11,32 +12,14 @@ interface ProductDetailsProps {
   product: Product;
 }
 
-function clampQuantity(quantity: number): number {
-  return Math.min(MAX_QTY, Math.max(1, Math.floor(quantity)));
-}
-
 export default function ProductDetails({ product }: ProductDetailsProps) {
   const { addItem } = useCart();
-  const [quantity, setQuantity] = useState("1");
+  const [quantity, setQuantity] = useState(1);
   const reviewCount = product.reviews?.length ?? 0;
-  const numericQuantity =
-    quantity === "" ? 1 : clampQuantity(Number(quantity) || 1);
-
-  const handleQuantityChange = (value: string) => {
-    if (value === "") {
-      setQuantity("");
-      return;
-    }
-
-    const parsedQuantity = Number(value);
-    if (Number.isFinite(parsedQuantity)) {
-      setQuantity(String(clampQuantity(parsedQuantity)));
-    }
-  };
 
   const handleAddToCart = () => {
-    addItem(product.id, numericQuantity);
-    setQuantity("1");
+    addItem(product.id, quantity);
+    setQuantity(1);
   };
 
   return (
@@ -75,41 +58,16 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
       </dl>
 
       <div className="mt-6">
-        <label className="mb-2 block text-sm font-medium text-gray-600" htmlFor="product-quantity">
+        <p className="mb-2 text-sm font-medium text-gray-600">
           Quantity
-        </label>
-        <div className="inline-flex items-center overflow-hidden rounded-lg border border-gray-300">
-          <button
-            aria-label="Decrease quantity"
-            className="flex size-11 items-center justify-center text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:text-gray-300"
-            disabled={numericQuantity <= 1}
-            onClick={() => setQuantity(String(clampQuantity(numericQuantity - 1)))}
-            type="button"
-          >
-            <Minus aria-hidden="true" className="size-4" />
-          </button>
-          <input
-            aria-label="Quantity"
-            className="h-11 w-14 border-x border-gray-300 text-center font-medium text-gray-900 focus:outline-none"
-            id="product-quantity"
-            inputMode="numeric"
-            max={MAX_QTY}
-            min={1}
-            onBlur={() => setQuantity(String(numericQuantity))}
-            onChange={(event) => handleQuantityChange(event.target.value)}
-            type="number"
-            value={quantity}
-          />
-          <button
-            aria-label="Increase quantity"
-            className="flex size-11 items-center justify-center text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:text-gray-300"
-            disabled={numericQuantity >= MAX_QTY}
-            onClick={() => setQuantity(String(clampQuantity(numericQuantity + 1)))}
-            type="button"
-          >
-            <Plus aria-hidden="true" className="size-4" />
-          </button>
-        </div>
+        </p>
+        <QuantitySelector
+          label="Quantity"
+          max={MAX_QTY}
+          min={1}
+          onChange={setQuantity}
+          value={quantity}
+        />
       </div>
 
       <button
