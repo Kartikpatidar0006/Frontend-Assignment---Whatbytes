@@ -34,7 +34,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
           priority
           sizes="(max-width: 767px) 100vw, 50vw"
           src={images[activeIndex]}
-          unoptimized
+          unoptimized={images[activeIndex].toLowerCase().endsWith(".svg")}
         />
         {hasMultipleImages && (
           <>
@@ -76,7 +76,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
                 fill
                 sizes="64px"
                 src={image}
-                unoptimized
+                unoptimized={image.toLowerCase().endsWith(".svg")}
               />
             </button>
           ))}

@@ -27,7 +27,7 @@ export default function ProductCard({
           fill
           sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw"
           src={product.image}
-          unoptimized
+          unoptimized={product.image.toLowerCase().endsWith(".svg")}
         />
       </Link>
 

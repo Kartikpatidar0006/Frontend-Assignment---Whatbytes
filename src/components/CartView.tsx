@@ -129,7 +129,9 @@ export default function CartView() {
                         fill
                         sizes="(max-width: 639px) 96px, 112px"
                         src={product.image}
-                        unoptimized
+                        unoptimized={product.image
+                          .toLowerCase()
+                          .endsWith(".svg")}
                       />
                     </Link>
                     <div className="min-w-0 pt-1">
